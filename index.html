@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apple Tree Family Dining | Cozy Inside & Out | Lapeer, MI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --apple-red: #A33B20;
+            --warm-tan: #Fdf5e6;
+            --deep-green: #3D4F40;
+            --white: #ffffff;
+            --gold: #D4A373;
+            --overlay-dark: rgba(0, 0, 0, 0.6); /* Slightly darker for contrast */
+            --overlay-light: rgba(255, 255, 255, 0.85); /* For readability on content blocks */
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Lato', sans-serif; color: #333; overflow-x: hidden; }
+
+        /* --- Full-Screen background using image_1.png (INSIDE) --- */
+        .page-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('image_1.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Parallax effect */
+            z-index: -2; /* Place behind everything */
+        }
+
+        /* --- Dark overlay on the entire background for readability --- */
+        .page-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--overlay-dark);
+            z-index: -1;
+        }
+
+        /* --- Header (Static, above background) --- */
+        header {
+            background: var(--white);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 4px solid var(--apple-red);
+            position: sticky; top: 0; z-index: 1000;
+        }
+        .logo { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--apple-red); text-decoration: none; }
+        .nav-phone { font-weight: bold; color: var(--deep-green); text-decoration: none; }
+
+        /* --- Content Wrapper --- */
+        .main-content {
+            position: relative;
+            z-index: 1; /* Above background/overlay */
+            padding-bottom: 1px; /* Prevents margin collapse */
+        }
+
+        /* --- Hero Section (Uses image_0.png - OUTSIDE) --- */
+        .hero {
+            height: 60vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('image_0.png'); /* OUTSIDE shot as hero */
+            background-size: cover; background-position: center;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            color: white; text-align: center; padding: 20px;
+        }
+        .hero h1 { font-family: 'Playfair Display', serif; font-size: 3.5rem; text-shadow: 2px 2px 10px rgba(0,0,0,0.5); }
+        .hero p { font-size: 1.5rem; margin-top: 10px; font-style: italic; }
+
+        /* --- Content Blocks (Need backgrounds for readability) --- */
+        .content-block {
+            background-color: var(--overlay-light);
+            padding: 60px 5%;
+            max-width: 1200px;
+            margin: 40px auto;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .section-title { text-align: center; font-family: 'Playfair Display', serif; font-size: 2.5rem; margin-bottom: 40px; color: var(--deep-green); }
+
+        /* --- Ambiance Text --- */
+        .ambiance-text { text-align: center; max-width: 800px; margin: 0 auto 60px; }
+        .ambiance-text h3 { font-family: 'Playfair Display'; margin-bottom: 10px; color: var(--apple-red); }
+
+        /* --- Food Grid --- */
+        .food-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        .food-item {
+            background: white; border-radius: 15px; overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1); transition: 0.3s;
+        }
+        .food-item:hover { transform: translateY(-5px); }
+        .food-img { height: 250px; width: 100%; object-fit: cover; }
+        .food-content { padding: 20px; }
+        .price { color: var(--apple-red); font-weight: bold; float: right; font-size: 1.1rem;}
+
+        /* --- Social Proof / Reviews --- */
+        .reviews-section { 
+            background: var(--deep-green); 
+            color: white; 
+            padding: 60px 5%; 
+            text-align: center;
+            margin-top: 40px;
+        }
+        .review-card { max-width: 700px; margin: 0 auto 30px; font-size: 1.2rem; line-height: 1.8; border-left: 4px solid var(--gold); padding-left: 20px; }
+        
+        /* --- Footer/Info --- */
+        footer { background: #1a1a1a; color: #ddd; padding: 50px 5%; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; }
+        .footer-col h4 { color: white; font-family: 'Playfair Display'; margin-bottom: 15px; font-size: 1.3rem; }
+        .status-badge { background: #e74c3c; color: white; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: bold; }
+
+        @media (max-width: 768px) { .hero h1 { font-size: 2.5rem; } }
+    </style>
+</head>
+<body>
+
+    <div class="page-background"></div>
+    <div class="page-overlay"></div>
+
+    <header>
+        <a href="#" class="logo">🍎 Apple Tree Dining</a>
+        <a href="tel:8106645200" class="nav-phone">(810) 664-5200</a>
+    </header>
+
+    <div class="main-content">
+        <section class="hero">
+            <h1>Your Home in Lapeer</h1>
+            <p>Step Inside, Stay Awhile</p>
+        </section>
+
+        <div class="content-block">
+            
+            <div class="ambiance-text">
+                <h3>Our Comfortable Ambiance</h3>
+                <p>Welcome to Apple Tree Family Dining. Whether you're sliding into a cozy booth or taking a seat at our classic diner counter, we aim to provide a warm, inviting space. Look around—the soft lighting and familiar faces make you feel right at home.</p>
+            </div>
+
+            <h2 class="section-title">A Taste of Comfort</h2>
+            <div class="food-grid">
+                <div class="food-item">
+                    <img src="https://images.unsplash.com/photo-1633383718081-22ac93e3dbf1?auto=format&fit=crop&q=80&w=500" class="food-img" alt="Gyros">
+                    <div class="food-content">
+                        <span class="price">$12-15</span>
+                        <h3>Famous Gyros</h3>
+                        <p>Authentic sliced meat, fresh tomatoes, and onions topped with our signature tzatziki.</p>
+                    </div>
+                </div>
+                <div class="food-item">
+                    <img src="https://images.unsplash.com/photo-1608039829572-78524f79c4c7?auto=format&fit=crop&q=80&w=500" class="food-img" alt="Pierogies">
+                    <div class="food-content">
+                        <span class="price">$10-13</span>
+                        <h3>Classic Pierogies</h3>
+                        <p>Pan-seared dumplings served with sautéed onions and a side of sour cream.</p>
+                    </div>
+                </div>
+                <div class="food-item">
+                    <img src="https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&q=80&w=500" class="food-img" alt="Omelette">
+                    <div class="food-content">
+                        <span class="price">$11-14</span>
+                        <h3>Hearty Omelettes</h3>
+                        <p>Fluffy three-egg omelettes stuffed with fresh ingredients. A breakfast staple.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="reviews-section">
+            <h2 class="section-title" style="color: white;">What the Locals Say</h2>
+            <div class="review-card">
+                "Portions are filling, service is fast and staff is super friendly. The best French toast and chicken noodle soup in town!"
+            </div>
+            <div class="review-card">
+                "It's a cosy place that makes you feel like home and the food tastes amazing!!"
+            </div>
+        </section>
+
+        <footer>
+            <div class="footer-col">
+                <h4>Visit Us</h4>
+                <p>845 S Main St<br>Lapeer, MI 48446</p>
+                <p style="margin-top:15px;"><strong>Price:</strong> $10–20 per person</p>
+            </div>
+            <div class="footer-col">
+                <h4>Our Hours</h4>
+                <p>Monday — Sunday<br>Opens Daily at 8:00 AM</p>
+                <p style="margin-top:10px;"><span class="status-badge">Check Today's Specials</span></p>
+            </div>
+            <div class="footer-col">
+                <h4>Menu Options</h4>
+                <p>• Kids' Menu Available<br>• Vegetarian Options<br>• Authentic Greek & Polish Dishes</p>
+            </div>
+        </footer>
+    </div>
+
+</body>
+</html>
